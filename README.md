@@ -21,6 +21,7 @@ Just some scripts I made to carry out certain tasks or try out various things.
 - [website-availability](#website-availability)
 - [teams-leave-group](#teams-leave-group)
 - [vobsub-adjust](#vobsub-adjust)
+- [inspect-zip-archive](#inspect-zip-archive)
 
 <!-- /MarkdownTOC -->
 
@@ -320,3 +321,28 @@ Wrote subtitles-adjusted.idx and subtitles-adjusted.sub
 ```
 
 More details [here](/ffmpeg/index.md#adjusting-dvd_subtitle-position-and-stretch).
+
+## inspect-zip-archive
+
+Printing some information about a ZIP archive such as header fields that differ between archivers grouped by entry kind (*directory vs file*) and with counts:
+
+``` sh
+$ python -I ./inspect-zip-archive.py ./some.zip 
+count kind  made-by     needed      flags  method   unix-mode            dos   local-extra / central-extra
+   17 file  6.3 Unix    1.0 Unix    0x0000 store    100644 (-rw-r--r--)  0x8020 - / NTFS-times
+ 2034 file  6.3 Unix    2.0 Unix    0x0000 deflate  100644 (-rw-r--r--)  0x8020 - / NTFS-times
+```
+
+Legend:
+
+| Column | Meaning |
+|---:|:---|
+| `count` | number of entries that share the values in all the other columns of the row |
+| `kind` | `dir` if the name ends in `/`, `link` if the Unix mode is a symlink, otherwise `file` |
+| `made-by` | "version made by": ZIP spec version, then the host OS the packer recorded |
+| `needed` | "version needed to extract", with its own host byte |
+| `flags` | general purpose flags: `0x0008` means sizes come after the data (written as a stream), `0x0800` means UTF-8 names |
+| `method` | compression method |
+| `unix-mode` | Unix type and permissions (the upper half of the external attributes) |
+| `dos` | DOS attribute byte (the lower half): `0x10` is directory, `0x20` is archive, `0x8000` is 7-Zip's marker that a Unix mode is stored |
+| `local-extra / central-extra` | extra fields in the local header and in the central directory, listed separately because tools often write different ones in each |
