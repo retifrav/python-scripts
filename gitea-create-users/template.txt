@@ -1,0 +1,6 @@
+Hello. Here are your credentials for our Gitea instance:
+
+- username: $USERNAME_PLACEHOLDER
+- password: $PASSWORD_PLACEHOLDER
+
+This a temporary password, you will need to change it on the initial logging-in.

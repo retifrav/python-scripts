@@ -1,3 +1,6 @@
-*/.vscode/**
+.vscode/
+__pycache__/
 
 .DS_Store
+
+created-users.txt
